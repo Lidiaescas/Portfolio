@@ -236,13 +236,13 @@ document.addEventListener('DOMContentLoaded', () => {
        8. QTENGO RESTAURACION PHONE CAROUSEL
        ========================================================================== */
     const qtengoSlides = [
-        { src: 'qtengo/restauracion-home.jpg', label: 'Panel Perfil Restauración' },
-        { src: 'qtengo/restauracion-carta.jpg', label: 'Carta y disponibilidad en vivo' },
-        { src: 'qtengo/restauracion-menu.jpg', label: 'Configuración de Menú del día' },
-        { src: 'qtengo/restauracion-stock.jpg', label: 'Stock de cocina y alertas' },
-        { src: 'qtengo/restauracion-reservas.jpg', label: 'Gestión y buscador de Reservas' },
-        { src: 'qtengo/restauracion-proveedores.jpg', label: 'Proveedores (llamada y correo)' },
-        { src: 'qtengo/restauracion-perfiles.jpg', label: 'Selector de perfiles de la app' }
+        { src: 'qtengo/restauracion-home.jpg', label: 'Menú principal de Restauración' },
+        { src: 'qtengo/restauracion-carta.jpg', label: 'Carta de platos' },
+        { src: 'qtengo/restauracion-menu.jpg', label: 'Menú del día' },
+        { src: 'qtengo/restauracion-stock.jpg', label: 'Control de stock de cocina' },
+        { src: 'qtengo/restauracion-reservas.jpg', label: 'Lista de reservas' },
+        { src: 'qtengo/restauracion-proveedores.jpg', label: 'Contactos de proveedores' },
+        { src: 'qtengo/restauracion-perfiles.jpg', label: 'Elección de perfil al entrar' }
     ];
 
     const screenImg = document.getElementById('qtengo-screen-img');
