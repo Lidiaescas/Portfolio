@@ -231,4 +231,84 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 1200);
         });
     }
+
+    /* ==========================================================================
+       8. QTENGO RESTAURACION PHONE CAROUSEL
+       ========================================================================== */
+    const qtengoSlides = [
+        { src: 'qtengo/restauracion-home.jpg', label: 'Panel Perfil Restauración' },
+        { src: 'qtengo/restauracion-carta.jpg', label: 'Carta y disponibilidad en vivo' },
+        { src: 'qtengo/restauracion-menu.jpg', label: 'Configuración de Menú del día' },
+        { src: 'qtengo/restauracion-stock.jpg', label: 'Stock de cocina y alertas' },
+        { src: 'qtengo/restauracion-reservas.jpg', label: 'Gestión y buscador de Reservas' },
+        { src: 'qtengo/restauracion-proveedores.jpg', label: 'Proveedores (llamada y correo)' },
+        { src: 'qtengo/restauracion-perfiles.jpg', label: 'Selector de perfiles de la app' }
+    ];
+
+    const screenImg = document.getElementById('qtengo-screen-img');
+    const screenCaption = document.getElementById('qtengo-screen-caption');
+    const prevBtn = document.getElementById('qtengo-prev');
+    const nextBtn = document.getElementById('qtengo-next');
+    const dots = document.querySelectorAll('.phone-dot');
+    const featureButtons = document.querySelectorAll('.role-feature-item[data-slide-index]');
+    const phoneFrame = document.getElementById('qtengo-phone-frame');
+
+    if (screenImg && screenCaption && prevBtn && nextBtn) {
+        let currentSlide = 0;
+
+        function goToSlide(index) {
+            currentSlide = (index + qtengoSlides.length) % qtengoSlides.length;
+            const slide = qtengoSlides[currentSlide];
+
+            screenImg.style.opacity = '0.35';
+            setTimeout(() => {
+                screenImg.src = slide.src;
+                screenImg.alt = slide.label;
+                screenImg.style.opacity = '1';
+            }, 110);
+
+            screenCaption.textContent = `${currentSlide + 1} / ${qtengoSlides.length} · ${slide.label}`;
+
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === currentSlide);
+            });
+
+            featureButtons.forEach((btn) => {
+                const target = Number(btn.getAttribute('data-slide-index'));
+                const isCartaOrMenu = target === 1 && (currentSlide === 1 || currentSlide === 2);
+                btn.classList.toggle('active-feature', target === currentSlide || isCartaOrMenu);
+            });
+        }
+
+        prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+        nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+        dots.forEach((dot) => {
+            dot.addEventListener('click', () => {
+                const idx = Number(dot.getAttribute('data-dot-index'));
+                goToSlide(idx);
+            });
+        });
+
+        featureButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const idx = Number(btn.getAttribute('data-slide-index'));
+                goToSlide(idx);
+            });
+        });
+
+        if (phoneFrame) {
+            let touchStartX = 0;
+            phoneFrame.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            phoneFrame.addEventListener('touchend', (e) => {
+                const diff = touchStartX - e.changedTouches[0].screenX;
+                if (Math.abs(diff) > 35) {
+                    goToSlide(diff > 0 ? currentSlide + 1 : currentSlide - 1);
+                }
+            }, { passive: true });
+        }
+    }
 });
