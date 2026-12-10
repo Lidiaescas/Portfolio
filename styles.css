@@ -1709,7 +1709,8 @@ button {
     display: flex;
     flex-direction: column;
     gap: 24px;
-    max-width: 400px;
+    width: fit-content;
+    max-width: 100%;
     margin: 0 auto;
     text-align: left;
 }
@@ -1723,6 +1724,7 @@ button {
 .contact-icon-box {
     width: 52px;
     height: 52px;
+    flex-shrink: 0;
     border-radius: var(--radius-sm);
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
@@ -1735,6 +1737,7 @@ button {
 .contact-details-text {
     display: flex;
     flex-direction: column;
+    min-width: 0;
 }
 
 .contact-details-text span {
@@ -1748,6 +1751,7 @@ button {
     font-size: 1.05rem;
     font-weight: 600;
     color: var(--text-primary);
+    overflow-wrap: anywhere;
 }
 
 .contact-link:hover {
@@ -1758,11 +1762,13 @@ button {
 .email-copy-wrapper {
     display: flex;
     align-items: center;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 8px 10px;
 }
 
 .copy-btn {
     position: relative;
+    flex-shrink: 0;
     padding: 6px;
     border-radius: var(--radius-sm);
     background: var(--bg-secondary);
@@ -1803,6 +1809,8 @@ button {
 
 .copy-tooltip.copied {
     background-color: var(--accent-secondary);
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
 }
 
 /* Contact Form - Terminal Style */
@@ -2062,6 +2070,27 @@ button {
 
     .info-card {
         padding: 24px;
+    }
+
+    .contact-info-panel {
+        padding: 28px 16px;
+    }
+
+    .contact-methods {
+        gap: 18px;
+    }
+
+    .contact-item {
+        gap: 12px;
+    }
+
+    .contact-icon-box {
+        width: 44px;
+        height: 44px;
+    }
+
+    .contact-link {
+        font-size: 0.9rem;
     }
 
     .footer-links {
